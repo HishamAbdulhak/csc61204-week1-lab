@@ -1,5 +1,4 @@
 public class PatientUtils {
-
     // Returns a risk label based on temperature
     public static String assessRisk(double tempC) {
         if (tempC >= 39.5) return "HIGH";
@@ -23,7 +22,5 @@ public class PatientUtils {
         System.out.println("Average Reading: " + averageReading(37.1, 38.9, 37.5));
         System.out.println("Is Elderly:      " + isElderly(70));
     }
+
 }
-
-
-

@@ -1,6 +1,7 @@
 public class PatientRecord {
     public static void main(String[] args) {
 
+        // Patient data - use meaningful names (Clean Code, Ch. 2)
         int    patientAge    = 45;
         double bodyTempC     = 37.2;
         boolean isAdmitted  = true;
@@ -14,5 +15,5 @@ public class PatientRecord {
         System.out.println("Blood Type:  " + bloodType);
         System.out.println("Admitted:    " + isAdmitted);
     }
-}
 
+}

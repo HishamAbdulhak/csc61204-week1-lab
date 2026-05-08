@@ -17,7 +17,6 @@ public class PatientAdmission {
         return score;
     }
 
-
     /**
      * Returns admission priority: "URGENT", "MODERATE", or "ROUTINE"
      */
@@ -33,7 +32,29 @@ public class PatientAdmission {
     public boolean isValidPatientName(String name) {
         return name != null && !name.trim().isEmpty() && name.length() <= 100;
     }
-    public static boolean isEligibleForPriorityCare(int age, boolean hasChronicCondition) {
+
+    public boolean isEligibleForPriorityCare(int age, boolean hasChronicCondition) {
+        // The logic: 65+ OR has a chronic condition
         return age >= 65 || hasChronicCondition;
     }
-}
+
+    public String formatPatientReport(String name, int riskScore, String priority) {
+        // Validate name
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Patient name cannot be empty");
+        }
+        // Validate score
+        if (riskScore < 0) {
+            throw new IllegalArgumentException("Risk score cannot be negative");
+        }
+        // Validate priority
+        if (!priority.equals("URGENT") && !priority.equals("MODERATE") && !priority.equals("ROUTINE")) {
+            throw new IllegalArgumentException("Invalid priority level: " + priority);
+        }
+
+        return String.format("Patient: %s | Risk: %d | Priority: %s", name.trim(), riskScore, priority);
+    }
+
+    }
+
+

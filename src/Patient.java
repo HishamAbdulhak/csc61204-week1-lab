@@ -1,47 +1,46 @@
 public class Patient {
-
-    // Fields — data belonging to each Patient object
+    // Fields
     String name;
-    int    age;
+    int age;
     double temperatureC;
     String bloodType;
     boolean isAdmitted;
 
-    // Constructor — called when creating a new Patient
-    public Patient(String name, int age, double temperatureC, String bloodType) {
-        this.name         = name;
-        this.age          = age;
+    // Constructor
+    public Patient(String name, int age, double temperatureC, String bloodType, boolean isAdmitted) {
+        this.name = name;
+        this.age = age;
         this.temperatureC = temperatureC;
-        this.bloodType    = bloodType;
-        this.isAdmitted = false;
+        this.bloodType = bloodType;
+        this.isAdmitted = isAdmitted;
     }
 
-    // Method — behaviour of a Patient
+    // Method - Risk Assessment
+    public String assessRisk() {
+        if (this.temperatureC >= 39.5) return "HIGH";
+        if (this.temperatureC >= 37.5) return "MODERATE";
+        return "LOW";
+    }
+
+    // Method - Print Summary
     public void printSummary() {
         System.out.println("--- Patient Summary ---");
-        System.out.println("Name:  " + this.name);
-        System.out.println("Age:   " + this.age);
-        System.out.println("Temp:  " + this.temperatureC + "°C");
-        System.out.println("Blood: " + this.bloodType);
-        System.out.println("Admitted: " + this.isAdmitted);
-        System.out.println("Risk Level: " + assessRisk(temperatureC));
-    }
-
-    public String assessRisk(double temperatureC) {
-        if (temperatureC >= 39.5) {
-            return "URGENT: High fever — immediate admission required.";
-        } else if (temperatureC >= 37.5) {
-            return "MODERATE: Elevated temperature — monitor closely.";
-        } else {
-            return "NORMAL: Temperature within safe range.";
-        }
+        System.out.println("Name:      " + this.name);
+        System.out.println("Age:       " + this.age);
+        System.out.println("Temp:      " + this.temperatureC + "°C");
+        System.out.println("Blood:     " + this.bloodType);
+        System.out.println("Admitted:  " + this.isAdmitted);
+        System.out.println("Risk:      " + this.assessRisk());
+        System.out.println("-----------------------");
     }
 
     public static void main(String[] args) {
-        Patient p1 = new Patient("Maria Santos", 45, 38.9, "O+");
-        Patient p2 = new Patient("Ahmad Razali", 72, 37.1, "A-");
+        Patient p1 = new Patient("Maria Santos", 45, 38.9, "O+", true);
+        Patient p2 = new Patient("Ahmad Razali", 72, 37.1, "A-", false);
+        Patient p3 = new Patient("Muhammad Abdul Rehman Khan", 22, 39.8, "B+", true);
 
         p1.printSummary();
         p2.printSummary();
+        p3.printSummary();
     }
 }

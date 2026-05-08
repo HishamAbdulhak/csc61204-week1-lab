@@ -27,4 +27,5 @@ public class AdmissionChecker {
         }
         System.out.println("  Ward closed.");
     }
+
 }

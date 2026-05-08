@@ -1,9 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 class PatientAdmissionTest {
 
@@ -67,43 +67,48 @@ class PatientAdmissionTest {
     void isValidPatientName_emptyString_returnsFalse() {
         assertFalse(admission.isValidPatientName(""));
     }
-
+    // --- Task 2 Intermediate: Boundary Tests ---
     @Test
-    void calculateRiskScore(){
-        assertEquals(50, admission.calculateRiskScore(39.5, 20));
-        assertEquals(80, admission.calculateRiskScore(39.5, 65));
+    void calculateRiskScore_tempExactlyOnBoundary_returns50() {
+        // Temperature exactly 39.5, age 30 (no age points)
+        assertEquals(50, admission.calculateRiskScore(39.5, 30));
     }
 
     @Test
-    void isValidPatientName(){
-        assertTrue(admission.isValidPatientName("Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean m"));
+    void calculateRiskScore_ageExactly65_returns30() {
+        // Normal temperature (no temp points), age exactly 65
+        assertEquals(30, admission.calculateRiskScore(36.0, 65));
     }
 
     @Test
-    void isValidPatientName_101(){
-        assertTrue(admission.isValidPatientName("Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean m."));
+    void isValidPatientName_exactly100Chars_returnsTrue() {
+        assertTrue(admission.isValidPatientName("A".repeat(100)));
     }
 
     @Test
-    void testEligibleByAgeOnly() {
-        assertTrue(PatientAdmission.isEligibleForPriorityCare(70, false));
+    void isValidPatientName_exactly101Chars_returnsFalse() {
+        assertFalse(admission.isValidPatientName("A".repeat(101)));
+    }
+    //Task 2 Challenge: TDD Tests (All 4 Branches)
+    @Test
+    void isEligibleForPriorityCare_elderlyWithChronic_returnsTrue() {
+        assertTrue(admission.isEligibleForPriorityCare(70, true)); // Age Yes, Chronic Yes
     }
 
     @Test
-    void testEligibleByConditionOnly() {
-        assertTrue(PatientAdmission.isEligibleForPriorityCare(40, true));
+    void isEligibleForPriorityCare_elderlyNoChronic_returnsTrue() {
+        assertTrue(admission.isEligibleForPriorityCare(65, false)); // Age Yes, Chronic No
     }
 
     @Test
-    void testEligibleByBoth() {
-        assertTrue(PatientAdmission.isEligibleForPriorityCare(80, true));
+    void isEligibleForPriorityCare_youngWithChronic_returnsTrue() {
+        assertTrue(admission.isEligibleForPriorityCare(30, true)); // Age No, Chronic Yes
     }
 
     @Test
-    void testNotEligible() {
-        assertFalse(PatientAdmission.isEligibleForPriorityCare(30, false));
+    void isEligibleForPriorityCare_youngNoChronic_returnsFalse() {
+        assertFalse(admission.isEligibleForPriorityCare(30, false)); // Age No, Chronic No
     }
-
     @Test
     void calculateRiskScore_temperatureBelow30_throwsIllegalArgument() {
         assertThrows(IllegalArgumentException.class, () -> {
@@ -117,7 +122,6 @@ class PatientAdmissionTest {
             admission.calculateRiskScore(46.0, 40);
         });
     }
-
     @ParameterizedTest
     @CsvSource({
             "40.0, 70, 80",  // high temp + elderly = 50 + 30
@@ -129,7 +133,4 @@ class PatientAdmissionTest {
             double temp, int age, int expectedScore) {
         assertEquals(expectedScore, admission.calculateRiskScore(temp, age));
     }
-
-
 }
-
