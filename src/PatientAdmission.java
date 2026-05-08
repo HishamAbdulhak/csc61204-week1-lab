@@ -5,6 +5,10 @@ public class PatientAdmission {
      * Higher score = higher risk.
      */
     public int calculateRiskScore(double temperatureC, int age) {
+        if (temperatureC < 30.0 || temperatureC > 45.0) {
+            throw new IllegalArgumentException(
+                    "Temperature out of valid range: " + temperatureC);
+        }
         int score = 0;
         if (temperatureC >= 39.5) score += 50;
         else if (temperatureC >= 37.5) score += 25;
@@ -12,6 +16,7 @@ public class PatientAdmission {
         else if (age >= 50) score += 15;
         return score;
     }
+
 
     /**
      * Returns admission priority: "URGENT", "MODERATE", or "ROUTINE"

@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 
 class PatientAdmissionTest {
 
@@ -100,5 +103,33 @@ class PatientAdmissionTest {
     void testNotEligible() {
         assertFalse(PatientAdmission.isEligibleForPriorityCare(30, false));
     }
+
+    @Test
+    void calculateRiskScore_temperatureBelow30_throwsIllegalArgument() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            admission.calculateRiskScore(20.0, 40);
+        });
+    }
+
+    @Test
+    void calculateRiskScore_temperatureAbove45_throwsIllegalArgument() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            admission.calculateRiskScore(46.0, 40);
+        });
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "40.0, 70, 80",  // high temp + elderly = 50 + 30
+            "38.0, 55, 40",  // moderate temp + middle age = 25 + 15
+            "36.5, 25,  0",  // normal temp + young = 0 + 0
+            "39.5, 30, 50",  // boundary high temp + young = 50 + 0
+    })
+    void calculateRiskScore_variousInputs_returnsCorrectScore(
+            double temp, int age, int expectedScore) {
+        assertEquals(expectedScore, admission.calculateRiskScore(temp, age));
+    }
+
+
 }
 
